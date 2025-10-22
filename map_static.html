@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Bus Tracking - Tugende!</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index_static.html">
+                <i class="fas fa-bus me-2"></i>Tugende!
+            </a>
+            <button class="navbar-toggler" type="button" onclick="toggleMenu()" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index_static.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="map_static.html">Live Map</a></li>
+                    <li class="nav-item"><a class="nav-link" href="schedules_static.html">Schedules</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about_static.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact_static.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-center mb-3">
+                <i class="fas fa-map-marked-alt me-3"></i>Live Bus Tracking
+            </h1>
+            <p class="lead text-center text-muted">Track university buses in real-time with GPS accuracy</p>
+        </div>
+    </section>
+
+    <!-- Map Section -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <!-- Main Map -->
+                <div class="col-lg-9 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-map me-2"></i>Interactive Bus Map</h5>
+                        </div>
+                        <div class="card-body p-0">
+                            <div id="map-container" class="map-placeholder">
+                                <div class="text-center text-white">
+                                    <i class="fas fa-map fa-4x mb-4"></i>
+                                    <h3>Interactive Map Area</h3>
+                                    <p class="px-4">Google Maps integration ready for real-time bus tracking</p>
+                                    <small>Add your Google Maps API key in config.php to enable live tracking</small>
+                                    <div class="mt-4">
+                                        <button class="btn btn-light me-2" onclick="simulateZoomIn()">
+                                            <i class="fas fa-search-plus me-1"></i>Zoom In
+                                        </button>
+                                        <button class="btn btn-light" onclick="simulateZoomOut()">
+                                            <i class="fas fa-search-minus me-1"></i>Zoom Out
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Controls -->
+                    <div class="card shadow mt-3">
+                        <div class="card-body">
+                            <div class="row text-center">
+                                <div class="col-md-3 mb-2">
+                                    <button class="btn btn-outline-primary w-100" onclick="showAllBuses()">
+                                        <i class="fas fa-bus me-2"></i>Show All Buses
+                                    </button>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <button class="btn btn-outline-success w-100" onclick="showPickupPoints()">
+                                        <i class="fas fa-map-pin me-2"></i>Pickup Points
+                                    </button>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <button class="btn btn-outline-info w-100" onclick="showRoutes()">
+                                        <i class="fas fa-route me-2"></i>Show Routes
+                                    </button>
+                                </div>
+                                <div class="col-md-3 mb-2">
+                                    <button class="btn btn-outline-warning w-100" onclick="centerMap()">
+                                        <i class="fas fa-crosshairs me-2"></i>Center Map
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-3">
+                    <!-- Active Buses -->
+                    <div class="card shadow mb-3">
+                        <div class="card-header bg-success text-white">
+                            <h6 class="mb-0"><i class="fas fa-bus me-2"></i>Active Buses (12)</h6>
+                        </div>
+                        <div class="card-body p-0 bus-list-container">
+                            <div class="bus-item active">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="bus-name">Bus 1</div>
+                                        <small class="text-muted">UG 123 ABC</small>
+                                        <div class="text-success small">
+                                            <i class="fas fa-location-dot"></i> Town Campus
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-success">Active</span>
+                                </div>
+                            </div>
+                            <div class="bus-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="bus-name">Bus 2</div>
+                                        <small class="text-muted">UG 124 ABC</small>
+                                        <div class="text-success small">
+                                            <i class="fas fa-location-dot"></i> Kabale Road
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-success">Active</span>
+                                </div>
+                            </div>
+                            <div class="bus-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="bus-name">Bus 3</div>
+                                        <small class="text-muted">UG 125 ABC</small>
+                                        <div class="text-success small">
+                                            <i class="fas fa-location-dot"></i> Masaka Road
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-success">Active</span>
+                                </div>
+                            </div>
+                            <div class="bus-item">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <div class="bus-name">Bus 4</div>
+                                        <small class="text-muted">UG 126 ABC</small>
+                                        <div class="text-muted small">
+                                            <i class="fas fa-parking"></i> Parked
+                                        </div>
+                                    </div>
+                                    <span class="badge bg-secondary">Inactive</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Map Legend -->
+                    <div class="card shadow">
+                        <div class="card-header bg-info text-white">
+                            <h6 class="mb-0"><i class="fas fa-info-circle me-2"></i>Map Legend</h6>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-2">
+                                <i class="fas fa-circle text-primary"></i>
+                                <small class="ms-2">Active Bus</small>
+                            </div>
+                            <div class="mb-2">
+                                <i class="fas fa-circle text-warning"></i>
+                                <small class="ms-2">Pickup Point</small>
+                            </div>
+                            <div class="mb-2">
+                                <i class="fas fa-circle text-success"></i>
+                                <small class="ms-2">Your Location</small>
+                            </div>
+                            <div class="mb-2">
+                                <i class="fas fa-minus text-danger"></i>
+                                <small class="ms-2">Bus Route</small>
+                            </div>
+                            <div class="mb-0">
+                                <i class="fas fa-circle text-secondary"></i>
+                                <small class="ms-2">Inactive Bus</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h3 class="text-center mb-4 fw-bold">Tracking Features</h3>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fas fa-satellite-dish fa-3x text-primary mb-3"></i>
+                            <h5>Real-Time GPS</h5>
+                            <p class="text-muted">Live location updates every 5 seconds for accurate tracking</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fas fa-clock fa-3x text-success mb-3"></i>
+                            <h5>ETA Calculator</h5>
+                            <p class="text-muted">Know exactly when your bus will arrive at your stop</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 text-center">
+                        <div class="card-body">
+                            <i class="fas fa-route fa-3x text-info mb-3"></i>
+                            <h5>Route History</h5>
+                            <p class="text-muted">View complete route paths and historical data</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning mb-3">Tugende!</h5>
+                    <p class="text-muted">Student Transportation Monitoring System for Mbarara University of Science and Technology</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index_static.html" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="map_static.html" class="text-muted text-decoration-none">Live Map</a></li>
+                        <li><a href="schedules_static.html" class="text-muted text-decoration-none">Schedules</a></li>
+                        <li><a href="about_static.html" class="text-muted text-decoration-none">About</a></li>
+                        <li><a href="contact_static.html" class="text-muted text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning mb-3">Contact Info</h5>
+                    <p class="text-muted">
+                        <i class="fas fa-phone me-2"></i>+256 485 432 000<br>
+                        <i class="fas fa-envelope me-2"></i>info@must.ac.ug<br>
+                        <i class="fas fa-map-marker-alt me-2"></i>Mbarara, Uganda
+                    </p>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2025 Tugende! | Mbarara University of Science and Technology - Succeed we must</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Custom Styles -->
+    <style>
+        .map-placeholder {
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .bus-list-container {
+            max-height: 500px;
+            overflow-y: auto;
+        }
+
+        .bus-item {
+            padding: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .bus-item:hover {
+            background-color: #f8f9fa;
+        }
+
+        .bus-item.active {
+            background-color: #e7f3ff;
+            border-left: 4px solid #0d6efd;
+        }
+
+        .bus-name {
+            font-weight: 600;
+            color: #333;
+        }
+    </style>
+
+    <!-- JavaScript -->
+    <script>
+        function toggleMenu() {
+            var nav = document.getElementById('navbarNav');
+            nav.classList.toggle('show');
+        }
+
+        function simulateZoomIn() {
+            alert('Zoom In - Google Maps API would handle this in production');
+        }
+
+        function simulateZoomOut() {
+            alert('Zoom Out - Google Maps API would handle this in production');
+        }
+
+        function showAllBuses() {
+            alert('Showing all active buses on the map');
+        }
+
+        function showPickupPoints() {
+            alert('Displaying all pickup points on the map');
+        }
+
+        function showRoutes() {
+            alert('Showing all bus routes on the map');
+        }
+
+        function centerMap() {
+            alert('Centering map on MUST Campus');
+        }
+
+        // Simulate bus selection
+        document.querySelectorAll('.bus-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.bus-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+                alert('Focusing on: ' + this.querySelector('.bus-name').textContent);
+            });
+        });
+    </script>
+</body>
+</html>
+

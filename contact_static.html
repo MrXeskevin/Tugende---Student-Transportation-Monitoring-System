@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Tugende!</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index_static.html">
+                <i class="fas fa-bus me-2"></i>Tugende!
+            </a>
+            <button class="navbar-toggler" type="button" onclick="toggleMenu()" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index_static.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="map_static.html">Live Map</a></li>
+                    <li class="nav-item"><a class="nav-link" href="schedules_static.html">Schedules</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about_static.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact_static.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-center mb-3">
+                <i class="fas fa-envelope me-3"></i>Contact Us
+            </h1>
+            <p class="lead text-center text-muted">We're here to help! Get in touch with our team</p>
+        </div>
+    </section>
+
+    <!-- Contact Info Cards -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow text-center">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i class="fas fa-phone fa-3x text-primary"></i>
+                            </div>
+                            <h5 class="card-title">Call Us</h5>
+                            <p class="text-muted">Mon-Fri: 7:00 AM - 6:00 PM</p>
+                            <h6 class="text-primary">+256 485 432 000</h6>
+                            <p class="small text-muted mb-0">Main Office Line</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow text-center">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i class="fas fa-envelope fa-3x text-success"></i>
+                            </div>
+                            <h5 class="card-title">Email Us</h5>
+                            <p class="text-muted">We reply within 24 hours</p>
+                            <h6 class="text-success">info@must.ac.ug</h6>
+                            <p class="small text-muted mb-0">General Inquiries</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100 shadow text-center">
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <i class="fas fa-map-marker-alt fa-3x text-danger"></i>
+                            </div>
+                            <h5 class="card-title">Visit Us</h5>
+                            <p class="text-muted">Transport Office</p>
+                            <h6 class="text-danger">MUST Campus</h6>
+                            <p class="small text-muted mb-0">Mbarara, Uganda</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form & Map -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <!-- Contact Form -->
+                <div class="col-lg-6 mb-4">
+                    <div class="card shadow">
+                        <div class="card-header bg-primary text-white">
+                            <h5 class="mb-0"><i class="fas fa-paper-plane me-2"></i>Send us a Message</h5>
+                        </div>
+                        <div class="card-body">
+                            <form id="contactForm" onsubmit="handleSubmit(event)">
+                                <div class="mb-3">
+                                    <label for="fullName" class="form-label">
+                                        <i class="fas fa-user me-2"></i>Full Name
+                                    </label>
+                                    <input type="text" class="form-control" id="fullName" name="fullName" 
+                                           placeholder="Enter your full name" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="emailAddress" class="form-label">
+                                        <i class="fas fa-envelope me-2"></i>Email Address
+                                    </label>
+                                    <input type="email" class="form-control" id="emailAddress" name="emailAddress" 
+                                           placeholder="your.email@example.com" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="phoneNumber" class="form-label">
+                                        <i class="fas fa-phone me-2"></i>Phone Number (Optional)
+                                    </label>
+                                    <input type="tel" class="form-control" id="phoneNumber" name="phoneNumber" 
+                                           placeholder="+256 XXX XXX XXX">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="subject" class="form-label">
+                                        <i class="fas fa-tag me-2"></i>Subject
+                                    </label>
+                                    <select class="form-select" id="subject" name="subject" required>
+                                        <option value="">Select a subject...</option>
+                                        <option value="general">General Inquiry</option>
+                                        <option value="technical">Technical Support</option>
+                                        <option value="schedule">Schedule Information</option>
+                                        <option value="complaint">Complaint</option>
+                                        <option value="suggestion">Suggestion</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="message" class="form-label">
+                                        <i class="fas fa-comment me-2"></i>Message
+                                    </label>
+                                    <textarea class="form-control" id="message" name="message" rows="5" 
+                                              placeholder="Type your message here..." required></textarea>
+                                    <div class="form-text">Minimum 10 characters</div>
+                                </div>
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-paper-plane me-2"></i>Send Message
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional Info -->
+                <div class="col-lg-6 mb-4">
+                    <!-- Office Hours -->
+                    <div class="card shadow mb-3">
+                        <div class="card-header bg-success text-white">
+                            <h5 class="mb-0"><i class="fas fa-clock me-2"></i>Office Hours</h5>
+                        </div>
+                        <div class="card-body">
+                            <table class="table table-sm mb-0">
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Monday - Friday</strong></td>
+                                        <td class="text-end">7:00 AM - 6:00 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Saturday</strong></td>
+                                        <td class="text-end">8:00 AM - 2:00 PM</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Sunday</strong></td>
+                                        <td class="text-end">Closed</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>Public Holidays</strong></td>
+                                        <td class="text-end">Closed</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Department Contacts -->
+                    <div class="card shadow mb-3">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0"><i class="fas fa-users me-2"></i>Department Contacts</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="mb-3">
+                                <h6 class="text-primary">
+                                    <i class="fas fa-headset me-2"></i>Customer Support
+                                </h6>
+                                <p class="mb-1">Email: support@must.ac.ug</p>
+                                <p class="text-muted small">For technical issues and account help</p>
+                            </div>
+                            <div class="mb-3">
+                                <h6 class="text-success">
+                                    <i class="fas fa-calendar me-2"></i>Schedule Coordinator
+                                </h6>
+                                <p class="mb-1">Email: schedules@must.ac.ug</p>
+                                <p class="text-muted small">For route and timing inquiries</p>
+                            </div>
+                            <div class="mb-0">
+                                <h6 class="text-warning">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>Emergency Contact
+                                </h6>
+                                <p class="mb-1">Phone: +256 743 463 036</p>
+                                <p class="text-muted small">Available 24/7 for emergencies</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Media -->
+                    <div class="card shadow">
+                        <div class="card-header bg-dark text-white">
+                            <h5 class="mb-0"><i class="fas fa-share-alt me-2"></i>Follow Us</h5>
+                        </div>
+                        <div class="card-body text-center">
+                            <a href="#" class="btn btn-primary btn-lg me-2 mb-2" onclick="socialClick('Facebook')" aria-label="Visit our Facebook page" title="Facebook">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="btn btn-info btn-lg me-2 mb-2" onclick="socialClick('Twitter')" aria-label="Visit our Twitter page" title="Twitter">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="btn btn-danger btn-lg me-2 mb-2" onclick="socialClick('Instagram')" aria-label="Visit our Instagram page" title="Instagram">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="btn btn-success btn-lg mb-2" onclick="socialClick('WhatsApp')" aria-label="Contact us on WhatsApp" title="WhatsApp">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 fw-bold">Frequently Asked Questions</h2>
+            <div class="row">
+                <div class="col-lg-8 offset-lg-2">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" onclick="toggleAccordion(1)">
+                                    <i class="fas fa-question-circle me-2"></i>How do I track my bus?
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse show" id="faq1">
+                                <div class="accordion-body">
+                                    Simply log in to your account and visit the Live Map page. You'll see all active buses 
+                                    in real-time with their current locations and estimated arrival times.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" onclick="toggleAccordion(2)">
+                                    <i class="fas fa-bell me-2"></i>How do I enable notifications?
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse" id="faq2">
+                                <div class="accordion-body">
+                                    Go to your Profile settings and enable push notifications. You'll receive alerts about 
+                                    bus arrivals, delays, and schedule changes.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" onclick="toggleAccordion(3)">
+                                    <i class="fas fa-clock me-2"></i>What if my bus is late?
+                                </button>
+                            </h2>
+                            <div class="accordion-collapse collapse" id="faq3">
+                                <div class="accordion-body">
+                                    Check the Live Map for real-time updates. If there's a significant delay, you'll receive 
+                                    a notification automatically. You can also contact our support team for assistance.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning mb-3">Tugende!</h5>
+                    <p class="text-muted">Student Transportation Monitoring System for Mbarara University of Science and Technology</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index_static.html" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="map_static.html" class="text-muted text-decoration-none">Live Map</a></li>
+                        <li><a href="schedules_static.html" class="text-muted text-decoration-none">Schedules</a></li>
+                        <li><a href="about_static.html" class="text-muted text-decoration-none">About</a></li>
+                        <li><a href="contact_static.html" class="text-muted text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning mb-3">Contact Info</h5>
+                    <p class="text-muted">
+                        <i class="fas fa-phone me-2"></i>+256 485 432 000<br>
+                        <i class="fas fa-envelope me-2"></i>info@must.ac.ug<br>
+                        <i class="fas fa-map-marker-alt me-2"></i>Mbarara, Uganda
+                    </p>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2025 Tugende! | Mbarara University of Science and Technology - Succeed we must</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function toggleMenu() {
+            var nav = document.getElementById('navbarNav');
+            nav.classList.toggle('show');
+        }
+
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            // Get form values
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('emailAddress').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Validate message length
+            if (message.length < 10) {
+                alert('Message must be at least 10 characters long!');
+                return false;
+            }
+            
+            // Show success message
+            alert(`Thank you, ${name}!\n\nYour message has been sent successfully.\n\nWe will respond to ${email} within 24 hours.`);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+            
+            return false;
+        }
+
+        function toggleAccordion(num) {
+            const element = document.getElementById('faq' + num);
+            element.classList.toggle('show');
+        }
+
+        function socialClick(platform) {
+            alert(`Opening ${platform} page...\n\nFollow us on ${platform} for updates and news!`);
+            return false;
+        }
+    </script>
+</body>
+</html>
+

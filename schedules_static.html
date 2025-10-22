@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bus Schedules - Tugende!</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="assets/styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="index_static.html">
+                <i class="fas fa-bus me-2"></i>Tugende!
+            </a>
+            <button class="navbar-toggler" type="button" onclick="toggleMenu()" aria-label="Toggle navigation menu">
+                <i class="fas fa-bars"></i>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index_static.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="map_static.html">Live Map</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="schedules_static.html">Schedules</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about_static.html">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact_static.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-center mb-3">
+                <i class="fas fa-calendar-alt me-3"></i>Bus Schedules
+            </h1>
+            <p class="lead text-center text-muted">Plan your journey with our comprehensive bus schedules</p>
+        </div>
+    </section>
+
+    <!-- Schedule Filters -->
+    <section class="py-4 bg-white border-bottom">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <label for="routeFilter" class="form-label">Filter by Route</label>
+                    <select class="form-select" id="routeFilter" onchange="filterSchedules()">
+                        <option value="all">All Routes</option>
+                        <option value="town">Campus to Town</option>
+                        <option value="kabale">Campus to Kabale</option>
+                        <option value="masaka">Campus to Masaka</option>
+                        <option value="kampala">Campus to Kampala</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="dayFilter" class="form-label">Filter by Day</label>
+                    <select class="form-select" id="dayFilter" onchange="filterSchedules()">
+                        <option value="all">All Days</option>
+                        <option value="weekday">Weekdays</option>
+                        <option value="weekend">Weekends</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <label for="timeFilter" class="form-label">Filter by Time</label>
+                    <select class="form-select" id="timeFilter" onchange="filterSchedules()">
+                        <option value="all">All Times</option>
+                        <option value="morning">Morning (6AM-12PM)</option>
+                        <option value="afternoon">Afternoon (12PM-6PM)</option>
+                        <option value="evening">Evening (6PM-10PM)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedules Table -->
+    <section class="py-5">
+        <div class="container">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0"><i class="fas fa-list me-2"></i>Complete Bus Schedule</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover table-striped mb-0">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th><i class="fas fa-bus me-2"></i>Bus</th>
+                                    <th><i class="fas fa-route me-2"></i>Route</th>
+                                    <th><i class="fas fa-clock me-2"></i>Departure</th>
+                                    <th><i class="fas fa-flag-checkered me-2"></i>Arrival</th>
+                                    <th><i class="fas fa-calendar me-2"></i>Days</th>
+                                    <th><i class="fas fa-info-circle me-2"></i>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="scheduleTable">
+                                <tr>
+                                    <td>
+                                        <strong>Bus 1</strong><br>
+                                        <small class="text-muted">UG 123 ABC</small>
+                                    </td>
+                                    <td>
+                                        Campus to Town<br>
+                                        <small class="text-muted">12 km • 15 min</small>
+                                    </td>
+                                    <td><strong>07:00 AM</strong></td>
+                                    <td><strong>07:15 AM</strong></td>
+                                    <td><span class="badge bg-info">Mon-Fri</span></td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Bus 2</strong><br>
+                                        <small class="text-muted">UG 124 ABC</small>
+                                    </td>
+                                    <td>
+                                        Campus to Town<br>
+                                        <small class="text-muted">12 km • 15 min</small>
+                                    </td>
+                                    <td><strong>08:00 AM</strong></td>
+                                    <td><strong>08:15 AM</strong></td>
+                                    <td><span class="badge bg-info">Mon-Fri</span></td>
+                                    <td><span class="badge bg-success">Active</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Bus 3</strong><br>
+                                        <small class="text-muted">UG 125 ABC</small>
+                                    </td>
+                                    <td>
+                                        Campus to Kabale<br>
+                                        <small class="text-muted">45 km • 1.5 hr</small>
+                                    </td>
+                                    <td><strong>09:00 AM</strong></td>
+                                    <td><strong>10:30 AM</strong></td>
+                                    <td><span class="badge bg-info">Mon-Fri</span></td>
+                                    <td><span class="badge bg-warning">In Transit</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Bus 4</strong><br>
+                                        <small class="text-muted">UG 126 ABC</small>
+                                    </td>
+                                    <td>
+                                        Campus to Masaka<br>
+                                        <small class="text-muted">85 km • 2 hr</small>
+                                    </td>
+                                    <td><strong>10:00 AM</strong></td>
+                                    <td><strong>12:00 PM</strong></td>
+                                    <td><span class="badge bg-info">Mon-Fri</span></td>
+                                    <td><span class="badge bg-success">Scheduled</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Bus 5</strong><br>
+                                        <small class="text-muted">UG 127 ABC</small>
+                                    </td>
+                                    <td>
+                                        Campus to Kampala<br>
+                                        <small class="text-muted">265 km • 4 hr</small>
+                                    </td>
+                                    <td><strong>11:00 AM</strong></td>
+                                    <td><strong>03:00 PM</strong></td>
+                                    <td><span class="badge bg-info">Mon-Fri</span></td>
+                                    <td><span class="badge bg-success">Scheduled</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Bus 6</strong><br>
+                                        <small class="text-muted">UG 128 ABC</small>
+                                    </td>
+                                    <td>
+                                        Town to Campus<br>
+                                        <small class="text-muted">12 km • 15 min</small>
+                                    </td>
+                                    <td><strong>02:00 PM</strong></td>
+                                    <td><strong>02:15 PM</strong></td>
+                                    <td><span class="badge bg-info">Mon-Fri</span></td>
+                                    <td><span class="badge bg-success">Scheduled</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Bus 7</strong><br>
+                                        <small class="text-muted">UG 129 ABC</small>
+                                    </td>
+                                    <td>
+                                        Town to Campus<br>
+                                        <small class="text-muted">12 km • 15 min</small>
+                                    </td>
+                                    <td><strong>05:00 PM</strong></td>
+                                    <td><strong>05:15 PM</strong></td>
+                                    <td><span class="badge bg-info">Mon-Fri</span></td>
+                                    <td><span class="badge bg-success">Scheduled</span></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <strong>Bus 8</strong><br>
+                                        <small class="text-muted">UG 130 ABC</small>
+                                    </td>
+                                    <td>
+                                        Campus to Town<br>
+                                        <small class="text-muted">12 km • 15 min</small>
+                                    </td>
+                                    <td><strong>10:00 AM</strong></td>
+                                    <td><strong>10:15 AM</strong></td>
+                                    <td><span class="badge bg-warning">Sat-Sun</span></td>
+                                    <td><span class="badge bg-success">Weekend Service</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Info -->
+    <section class="py-5 bg-light">
+        <div class="container">
+            <h3 class="text-center mb-4 fw-bold">Important Information</h3>
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-primary">
+                        <div class="card-body text-center">
+                            <i class="fas fa-clock fa-3x text-primary mb-3"></i>
+                            <h5>On-Time Performance</h5>
+                            <p class="text-muted">Our buses maintain 95% on-time arrival rate</p>
+                            <div class="progress">
+                                <div class="progress-bar bg-success progress-95">95%</div>
+                            </div>
+                            <style>
+                                .progress-95 { width: 95%; }
+                            </style>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-success">
+                        <div class="card-body text-center">
+                            <i class="fas fa-bell fa-3x text-success mb-3"></i>
+                            <h5>Real-Time Updates</h5>
+                            <p class="text-muted">Get instant notifications about delays or changes</p>
+                            <button class="btn btn-success btn-sm" onclick="subscribeNotifications()">
+                                Subscribe to Alerts
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card h-100 border-info">
+                        <div class="card-body text-center">
+                            <i class="fas fa-download fa-3x text-info mb-3"></i>
+                            <h5>Download Schedule</h5>
+                            <p class="text-muted">Get the complete schedule as PDF</p>
+                            <button class="btn btn-info btn-sm" onclick="downloadSchedule()">
+                                <i class="fas fa-file-pdf me-2"></i>Download PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-white py-4">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning mb-3">Tugende!</h5>
+                    <p class="text-muted">Student Transportation Monitoring System for Mbarara University of Science and Technology</p>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning mb-3">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index_static.html" class="text-muted text-decoration-none">Home</a></li>
+                        <li><a href="map_static.html" class="text-muted text-decoration-none">Live Map</a></li>
+                        <li><a href="schedules_static.html" class="text-muted text-decoration-none">Schedules</a></li>
+                        <li><a href="about_static.html" class="text-muted text-decoration-none">About</a></li>
+                        <li><a href="contact_static.html" class="text-muted text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h5 class="text-warning mb-3">Contact Info</h5>
+                    <p class="text-muted">
+                        <i class="fas fa-phone me-2"></i>+256 485 432 000<br>
+                        <i class="fas fa-envelope me-2"></i>info@must.ac.ug<br>
+                        <i class="fas fa-map-marker-alt me-2"></i>Mbarara, Uganda
+                    </p>
+                </div>
+            </div>
+            <hr class="bg-secondary">
+            <div class="text-center text-muted">
+                <p class="mb-0">&copy; 2025 Tugende! | Mbarara University of Science and Technology - Succeed we must</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        function toggleMenu() {
+            var nav = document.getElementById('navbarNav');
+            nav.classList.toggle('show');
+        }
+
+        function filterSchedules() {
+            const route = document.getElementById('routeFilter').value;
+            const day = document.getElementById('dayFilter').value;
+            const time = document.getElementById('timeFilter').value;
+            
+            alert(`Filtering schedules by:\nRoute: ${route}\nDay: ${day}\nTime: ${time}`);
+        }
+
+        function subscribeNotifications() {
+            alert('Notification subscription activated!\nYou will receive alerts about schedule changes.');
+        }
+
+        function downloadSchedule() {
+            alert('Downloading complete bus schedule as PDF...');
+        }
+    </script>
+</body>
+</html>
+
